@@ -42,8 +42,9 @@ def timeline_x(day: ActiveDay) -> float:
 
 
 def day_random(day: ActiveDay, salt: int) -> random.Random:
-    """A random generator seeded by the day, so a day's fish or plankton never move between runs."""
-    return random.Random(day.day_of_year * 7919 + salt)
+    """A random generator seeded by the date, so a day's fish or plankton never move between runs,
+    and each year gets its own arrangement."""
+    return random.Random((day.year * 1000 + day.day_of_year) * 7919 + salt)
 
 
 def new_layer():

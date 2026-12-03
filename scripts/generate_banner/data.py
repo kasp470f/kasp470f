@@ -22,6 +22,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 
 class ActiveDay(NamedTuple):
     """A day (up to today) on which you made at least one contribution."""
+    year: int
     day_of_year: int    # 0 = 1 January
     position: float     # 0.0 = 1 January ... 1.0 = 31 December
     count: int          # contributions that day
@@ -64,6 +65,7 @@ def active_days(counts: dict, year: int, today: dt.date) -> list[ActiveDay]:
     busiest = ordered[-1]
     return [
         ActiveDay(
+            year=year,
             day_of_year=i,
             position=i / (days_in_year - 1),
             count=count,
