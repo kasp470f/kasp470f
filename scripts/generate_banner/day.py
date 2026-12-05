@@ -27,12 +27,12 @@ MINNOW = ["X.XX.",
           "XXXXE",
           "X.XX."]
 
-ROW_BANDS = ((12, 112), (124, 206))     # vertical band fish start in, per row (Jan-Jun upper half, Jul-Dec lower half)
+ROW_BANDS = ((8, 72), (84, 128))     # vertical band fish start in, per row (Jan-Jun upper half, Jul-Dec lower half)
 FISH_SPREAD = 3                         # px a fish scatters around its date
 SWIM_RADIUS = (8, 14)                  # px range of each fish's back-and-forth loop
 SWIM_BOB = 4                            # px up/down while swimming
-SEABED_Y, SEABED_RIPPLE = 228, 2
-SEAWEED_ROOT = 232
+SEABED_Y, SEABED_RIPPLE = 148, 2
+SEAWEED_ROOT = 152
 BUBBLE_COUNT, SEAWEED_COUNT = 40, 40
 SEED_SALT = 73
 
@@ -63,7 +63,7 @@ class Seaweed(NamedTuple):
 _scenery_rng = random.Random(77)
 BUBBLES = [Bubble(_scenery_rng.uniform(0, WIDTH), _scenery_rng.random(), _scenery_rng.uniform(0, TAU))
            for _ in range(BUBBLE_COUNT)]
-SEAWEED = [Seaweed(_scenery_rng.uniform(0, WIDTH), _scenery_rng.uniform(16, 40), _scenery_rng.uniform(0, TAU))
+SEAWEED = [Seaweed(_scenery_rng.uniform(0, WIDTH), _scenery_rng.uniform(12, 30), _scenery_rng.uniform(0, TAU))
            for _ in range(SEAWEED_COUNT)]
 WATER = vertical_gradient(WATER_TOP, WATER_BOTTOM)
 

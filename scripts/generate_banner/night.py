@@ -13,7 +13,7 @@ PLANKTON = (70, 215, 255)
 SHAFT_COLOR, SHAFT_ALPHA, SHAFT_FLICKER = (70, 160, 190), 26, 18
 TITLE_FILL, TITLE_OUTLINE, TITLE_SHADOW = (220, 255, 240), (7, 8, 15), (180, 200, 200, 150)
 
-ROW_BANDS = ((10, 118), (122, 228))     # vertical band per row (Jan-Jun upper half, Jul-Dec lower half)
+ROW_BANDS = ((8, 78), (82, 150))     # vertical band per row (Jan-Jun upper half, Jul-Dec lower half)
 SPECK_SPREAD = 5                        # px a day's specks scatter around its date
 CONTRIBUTIONS_PER_EXTRA_SPECK = 4       # one extra speck per this many contributions...
 MAX_EXTRA_SPECKS = 5                    # ...up to this many

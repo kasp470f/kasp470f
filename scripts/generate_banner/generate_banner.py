@@ -5,8 +5,9 @@ Writes two seamlessly looping GIFs, one per README theme:
   banner_light.gif  day sea   - one fish per active day, bigger on busy days   (day.py)
 
 The year is drawn in two rows, January-June above the title and July-December below it,
-each running left to right; only days up to today are drawn. The banner is 1012x240 so it
-still reads when a phone shrinks it to ~370 px wide.
+each running left to right; only days up to today are drawn. The banner is 1012x160: low enough
+for desktop, yet still readable when a phone shrinks it to ~370 px wide.
+
 Fetching and levelling the data lives in data.py, shared drawing helpers in drawing.py.
 """
 import argparse

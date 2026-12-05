@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from data import ActiveDay
 
-WIDTH, HEIGHT = 1012, 240
+WIDTH, HEIGHT = 1012, 160
 FRAMES = 96         # frames per loop
 FRAME_MS = 60       # ~5.8 s per loop
 TAU = 2 * math.pi
