@@ -27,7 +27,7 @@ MINNOW = ["X.XX.",
           "XXXXE",
           "X.XX."]
 
-ROW_BANDS = ((12, 74), (156, 206))      # vertical band fish start in, per row (Jan-Jun, Jul-Dec)
+ROW_BANDS = ((12, 112), (124, 206))     # vertical band fish start in, per row (Jan-Jun upper half, Jul-Dec lower half)
 FISH_SPREAD = 3                         # px a fish scatters around its date
 SWIM_RADIUS = (8, 14)                  # px range of each fish's back-and-forth loop
 SWIM_BOB = 4                            # px up/down while swimming
