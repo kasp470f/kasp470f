@@ -9,12 +9,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from data import ActiveDay
 
-WIDTH, HEIGHT = 1012, 120
+WIDTH, HEIGHT = 1012, 240
 FRAMES = 96         # frames per loop
 FRAME_MS = 60       # ~5.8 s per loop
 TAU = 2 * math.pi
 
-TIMELINE_MARGIN = 10    # px kept free at the left (1 January) and right (31 December)
+TIMELINE_MARGIN = 10    # px kept free at both ends of each timeline row
 
 FONT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "PressStart2P-Regular.ttf")
 TITLE_OUTLINE = 3       # px of background-coloured outline that keeps the title legible
@@ -36,9 +36,12 @@ def loop_fraction(frame: int) -> float:
     return (frame % FRAMES) / FRAMES
 
 
-def timeline_x(day: ActiveDay) -> float:
-    """Horizontal position of a day: 1 January on the left, 31 December on the right."""
-    return TIMELINE_MARGIN + day.position * (WIDTH - 2 * TIMELINE_MARGIN)
+def timeline_slot(day: ActiveDay) -> tuple[float, int]:
+    """Where a day goes: (x, row). Row 0 = January-June above the title, row 1 = July-December below it,
+    each running left to right."""
+    row = 0 if day.position < 0.5 else 1
+    across = day.position * 2 - row
+    return TIMELINE_MARGIN + across * (WIDTH - 2 * TIMELINE_MARGIN), row
 
 
 def day_random(day: ActiveDay, salt: int) -> random.Random:
@@ -96,14 +99,14 @@ class LightShaft(NamedTuple):
 
 SHAFT_COUNT = 9
 SHAFT_SWAY = 14         # px left/right
-SHAFT_SLANT = 60        # px the shaft leans to the right from top to bottom
-SHAFT_BLUR = 7
+SHAFT_SLANT = 100       # px the shaft leans to the right from top to bottom
+SHAFT_BLUR = 9
 
 _shaft_rng = random.Random(61)
 LIGHT_SHAFTS = [
     LightShaft(
         x=_shaft_rng.uniform(-60, WIDTH),
-        width=_shaft_rng.uniform(10, 34),
+        width=_shaft_rng.uniform(14, 48),
         sway_phase=_shaft_rng.uniform(0, TAU),
         flicker_cycles=_shaft_rng.choice((1, 2)),
     )

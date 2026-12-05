@@ -4,7 +4,9 @@ Writes two seamlessly looping GIFs, one per README theme:
   banner_dark.gif   night sea - one patch of glowing plankton per active day   (night.py)
   banner_light.gif  day sea   - one fish per active day, bigger on busy days   (day.py)
 
-Days run left to right from 1 January to 31 December; only days up to today are drawn.
+The year is drawn in two rows, January-June above the title and July-December below it,
+each running left to right; only days up to today are drawn. The banner is 1012x240 so it
+still reads when a phone shrinks it to ~370 px wide.
 Fetching and levelling the data lives in data.py, shared drawing helpers in drawing.py.
 """
 import argparse
@@ -45,7 +47,7 @@ def main():
     p.add_argument("--year", type=int, default=dt.date.today().year)
     p.add_argument("--token", default=None, help="GitHub token (optional). If not set, reads PAT env var.")
     p.add_argument("--header", default="", help="Header text drawn over the banner (default empty)")
-    p.add_argument("--header-size", type=int, default=52, help="Header font size in px")
+    p.add_argument("--header-size", type=int, default=60, help="Header font size in px")
     p.add_argument("--header-offset", type=int, default=0, help="Vertical nudge of the header from the centre, in px")
     p.add_argument("--out-dir", default=os.path.join(SCRIPT_DIR, "..", "..", "public"), help="Where to write the GIFs")
     args = p.parse_args()

@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 
 from data import ActiveDay
 from drawing import (HEIGHT, TAU, WIDTH, Title, day_random, draw_light_shafts, draw_title, loop_fraction, phase,
-                     timeline_x, vertical_gradient)
+                     timeline_slot, vertical_gradient)
 
 WATER_TOP, WATER_BOTTOM = (192, 234, 246), (118, 190, 214)
 SHAFT_COLOR, SHAFT_ALPHA, SHAFT_FLICKER = (255, 255, 255), 60, 35
@@ -27,14 +27,13 @@ MINNOW = ["X.XX.",
           "XXXXE",
           "X.XX."]
 
-FISH_TOP, FISH_BOTTOM = 18, 96          # vertical band fish start in
-FISH_MIN_Y, FISH_MAX_Y = 10, 100
+ROW_BANDS = ((12, 74), (156, 206))      # vertical band fish start in, per row (Jan-Jun, Jul-Dec)
 FISH_SPREAD = 3                         # px a fish scatters around its date
-SWIM_RADIUS = (5, 10)                   # px range of each fish's back-and-forth loop
-SWIM_BOB = 3                            # px up/down while swimming
-SEABED_Y, SEABED_RIPPLE = 112, 2
-SEAWEED_ROOT = 114
-BUBBLE_COUNT, SEAWEED_COUNT = 28, 34
+SWIM_RADIUS = (8, 14)                  # px range of each fish's back-and-forth loop
+SWIM_BOB = 4                            # px up/down while swimming
+SEABED_Y, SEABED_RIPPLE = 228, 2
+SEAWEED_ROOT = 232
+BUBBLE_COUNT, SEAWEED_COUNT = 40, 40
 SEED_SALT = 73
 
 
@@ -64,7 +63,7 @@ class Seaweed(NamedTuple):
 _scenery_rng = random.Random(77)
 BUBBLES = [Bubble(_scenery_rng.uniform(0, WIDTH), _scenery_rng.random(), _scenery_rng.uniform(0, TAU))
            for _ in range(BUBBLE_COUNT)]
-SEAWEED = [Seaweed(_scenery_rng.uniform(0, WIDTH), _scenery_rng.uniform(10, 26), _scenery_rng.uniform(0, TAU))
+SEAWEED = [Seaweed(_scenery_rng.uniform(0, WIDTH), _scenery_rng.uniform(16, 40), _scenery_rng.uniform(0, TAU))
            for _ in range(SEAWEED_COUNT)]
 WATER = vertical_gradient(WATER_TOP, WATER_BOTTOM)
 
@@ -72,10 +71,10 @@ WATER = vertical_gradient(WATER_TOP, WATER_BOTTOM)
 def sprite_for(level: int):
     """Activity level 1-4 -> (sprite, scale)."""
     if level <= 2:
-        return MINNOW, 1
+        return MINNOW, 2
     if level == 3:
-        return FISH, 1
-    return FISH, 2
+        return FISH, 2
+    return FISH, 3
 
 
 def build(days: list[ActiveDay]) -> list[Fish]:
@@ -83,9 +82,10 @@ def build(days: list[ActiveDay]) -> list[Fish]:
     for day in days:
         rng = day_random(day, SEED_SALT)
         sprite, scale = sprite_for(day.level)
+        x, row = timeline_slot(day)
         fish.append(Fish(
-            x=timeline_x(day) + rng.gauss(0, FISH_SPREAD),
-            y=max(FISH_MIN_Y, min(FISH_MAX_Y, rng.uniform(FISH_TOP, FISH_BOTTOM))),
+            x=x + rng.gauss(0, FISH_SPREAD),
+            y=rng.uniform(*ROW_BANDS[row]),
             sprite=sprite,
             scale=scale,
             color=rng.choice(FISH_COLORS),
@@ -120,11 +120,11 @@ def render(frame: int, fish: list[Fish], title: Title) -> Image.Image:
         d.line([(w.x, SEAWEED_ROOT), (w.x + sway * 0.5, SEAWEED_ROOT - w.height * 0.5), (w.x + sway, SEAWEED_ROOT - w.height)],
                fill=SEAWEED_COLOR + (255,), width=2)
 
-    rise = HEIGHT + 6  # each bubble rises the full height once per loop
+    rise = HEIGHT + 8  # each bubble rises the full height once per loop
     for b in BUBBLES:
         y = rise - ((b.start * rise + loop_fraction(frame) * rise) % rise) - 3
         x = b.x + 2 * math.sin(phase(frame, 2) + b.wobble_phase)
-        d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], outline=BUBBLE_COLOR)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], outline=BUBBLE_COLOR)
 
     for f in fish:  # each fish swims a small loop around its day, turning at each end
         t = phase(frame) + f.swim_phase
