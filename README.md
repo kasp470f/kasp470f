@@ -1,9 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="public/test/mobile_dark.png">
-  <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="public/test/mobile_light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="public/test/desktop_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="public/test/desktop_light.png">
-  <img src="public/test/fallback.png" alt="Banner">
+  <source media="(prefers-color-scheme: light)" srcset="public/banner_light.gif" alt="Banner">
+  <source media="(prefers-color-scheme: dark)" srcset="public/banner_dark.gif" alt="Banner">
+  <img />
 </picture>
 
 # Kasper Wissendorf ‎ ‎ — ‎ ‎ Software Developer🕹️
