@@ -8,13 +8,6 @@
 
 Passionate **Full-Stack Developer** from Denmark. I have a strong desire to learn and grow as a developer, and I am always looking for new opportunities to expand my skills and knowledge.
 
----
-
-| Table of Contents |
-|---|
-| [About](#about) |
-| [Socials](#socials) |
-
 ## About
 
 I like solving problems, learning new programming languages, and building projects just for the fun of it.
