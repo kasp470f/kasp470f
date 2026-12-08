@@ -1,8 +1,10 @@
 """Generate the animated profile banner: a sea scene built from this year's GitHub contributions.
 
 Writes two seamlessly looping GIFs, one per README theme:
-  banner_dark.gif   night sea - one patch of glowing plankton per active day   (night.py)
-  banner_light.gif  day sea   - one fish per active day, bigger on busy days   (day.py)
+  banner_dark.gif   night sea - one patch of glowing plankton per active day,
+                              and a glowing jellyfish on 30+ days                (night.py)
+  banner_light.gif  day sea   - one fish per active day, bigger on busy days,
+                              and a jellyfish on 30+ days                        (day.py)
 
 The year is drawn in two rows, January-June above the title and July-December below it,
 each running left to right; only days up to today are drawn. The banner is 1012x160: low enough
