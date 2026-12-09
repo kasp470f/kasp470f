@@ -1,17 +1,14 @@
 """Light mode: the sea by day. One fish per active day - a minnow on light days,
-a normal fish on busier days and a big fish on your busiest - and a slowly pulsing jellyfish
-on any day with 30 or more contributions."""
+a normal fish on busier days and a big fish on your busiest."""
 import math
 import random
 from typing import NamedTuple
 
 from PIL import Image, ImageDraw
 
-import jellyfish
 from data import ActiveDay
 from drawing import (HEIGHT, TAU, WIDTH, Title, day_random, draw_light_shafts, draw_title, loop_fraction, phase,
                      timeline_slot, vertical_gradient)
-from jellyfish import Jellyfish
 
 WATER_TOP, WATER_BOTTOM = (192, 234, 246), (118, 190, 214)
 SHAFT_COLOR, SHAFT_ALPHA, SHAFT_FLICKER = (255, 255, 255), 60, 35
@@ -29,8 +26,6 @@ FISH = ["X..XXX..",
 MINNOW = ["X.XX.",
           "XXXXE",
           "X.XX."]
-
-JELLY_COLORS = {"B": (240, 140, 200), "W": (255, 222, 242), "R": (250, 182, 222)}
 
 ROW_BANDS = ((8, 72), (84, 128))     # vertical band fish start in, per row (Jan-Jun upper half, Jul-Dec lower half)
 FISH_SPREAD = 3                         # px a fish scatters around its date
@@ -50,11 +45,6 @@ class Fish(NamedTuple):
     color: tuple
     swim_phase: float
     swim_radius: float
-
-
-class Sea(NamedTuple):
-    fish: list[Fish]
-    jellyfish: list[Jellyfish]
 
 
 class Bubble(NamedTuple):
@@ -87,11 +77,9 @@ def sprite_for(level: int):
     return FISH, 3
 
 
-def build(days: list[ActiveDay]) -> Sea:
+def build(days: list[ActiveDay]) -> list[Fish]:
     fish = []
     for day in days:
-        if jellyfish.is_jellyfish_day(day):  # busiest days get a jellyfish instead
-            continue
         rng = day_random(day, SEED_SALT)
         sprite, scale = sprite_for(day.level)
         x, row = timeline_slot(day)
@@ -104,7 +92,7 @@ def build(days: list[ActiveDay]) -> Sea:
             swim_phase=rng.uniform(0, TAU),
             swim_radius=rng.uniform(*SWIM_RADIUS),
         ))
-    return Sea(fish, jellyfish.place(days, ROW_BANDS, SEED_SALT))
+    return fish
 
 
 def draw_sprite(d, x, y, sprite, scale, color, facing_right):
@@ -120,7 +108,7 @@ def draw_sprite(d, x, y, sprite, scale, color, facing_right):
             d.rectangle([left, top, left + scale - 1, top + scale - 1], fill=fill + (255,))
 
 
-def render(frame: int, sea: Sea, title: Title) -> Image.Image:
+def render(frame: int, fish: list[Fish], title: Title) -> Image.Image:
     img = draw_light_shafts(WATER.copy(), frame, SHAFT_COLOR, SHAFT_ALPHA, SHAFT_FLICKER)
     d = ImageDraw.Draw(img)
 
@@ -138,14 +126,10 @@ def render(frame: int, sea: Sea, title: Title) -> Image.Image:
         x = b.x + 2 * math.sin(phase(frame, 2) + b.wobble_phase)
         d.ellipse([x - 2, y - 2, x + 2, y + 2], outline=BUBBLE_COLOR)
 
-    for f in sea.fish:  # each fish swims a small loop around its day, turning at each end
+    for f in fish:  # each fish swims a small loop around its day, turning at each end
         t = phase(frame) + f.swim_phase
         x = f.x + f.swim_radius * math.cos(t)
         y = f.y + SWIM_BOB * math.sin(2 * t)
         draw_sprite(d, int(x), int(y), f.sprite, f.scale, f.color, facing_right=-math.sin(t) > 0)
-
-    for j in sea.jellyfish:
-        sprite, x, y, _ = jellyfish.pose(frame, j)
-        jellyfish.draw(d, x, y, sprite, JELLY_COLORS)
 
     return draw_title(img, title, TITLE_FILL, TITLE_OUTLINE)
