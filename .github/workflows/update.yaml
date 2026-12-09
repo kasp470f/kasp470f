@@ -1,8 +1,8 @@
-name: Update Banner Weekly
+name: Update Banner Daily
 
 on:
   schedule:
-    - cron: '0 0 * * 0' # weekly on Sundays at 00:00 UTC
+    - cron: '59 23 * * *' # daily at 23:59 UTC
   workflow_dispatch:
 
 permissions:
